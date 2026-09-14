@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>AI – Chen 的拓扑笔记</title>
+<title>AI Projects – CoMath</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,9 +84,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-categories','listing-date',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -115,6 +115,44 @@ document.addEventListener("DOMContentLoaded", function () {
       img.setAttribute("decoding", "async");
     }
   });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const update = () => {
+    const theme = document.body.classList.contains('quarto-dark') ? 'dark' : 'light';
+    document.querySelectorAll('iframe[data-archify], iframe[data-map-theme]').forEach(frame => {
+      const url = new URL(frame.getAttribute('src'), location.href);
+      if (url.searchParams.get('theme') === theme) return;
+      url.searchParams.set('theme', theme);
+      url.searchParams.set('embed', '1');
+      frame.src = url.href;
+    });
+  };
+  // Fit direct Archify embeds to their content, not a fixed viewport height.
+  document.querySelectorAll('iframe[data-archify]').forEach(frame => {
+    let observer;
+    const attach = () => {
+      if (observer) observer.disconnect();
+      try {
+        const doc = frame.contentDocument;
+        const surface = doc?.querySelector('[data-workflow-viewer], .container > .diagram-container');
+        if (!surface) return;
+        const fit = () => {
+          const bottom = surface.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          if (bottom > 0) frame.style.height = `${Math.ceil(bottom) + 2}px`;
+        };
+        observer = new ResizeObserver(fit);
+        observer.observe(surface);
+        fit();
+        doc.fonts?.ready.then(fit);
+      } catch (_) { /* Keep the fallback height for non-local embeds. */ }
+    };
+    frame.addEventListener('load', attach);
+    attach();
+  });
+  update();
+  new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 });
 </script>
 
@@ -334,7 +372,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Chen 的拓扑笔记</span>
+    <span class="navbar-title">CoMath</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -369,7 +407,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:2120240050@nankai.edu.cn"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:2120240050@mail.nankai.edu.cn"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -521,12 +559,53 @@ window.Quarto = {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">LLM 原理</span></a>
+ <span class="menu-text">项目介绍</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/research-agent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学研究智能体</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/cmath-harness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CMath Harness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/math-map.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CMath 数学地图</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/formalization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学文章形式化</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">原理学习</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI 原理学习</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../notes/microgpt-math-impl-compare.html" class="sidebar-item-text sidebar-link">
@@ -541,65 +620,12 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">AI Tools</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/ai-tools-handbook.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">AI 工具手册 — 汇总</span></a>
+  <a href="../pages/tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">工具备查</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/literature-search-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">文献检索工具手册</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/mineru-ocr-document-parsing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OCR 文档解析 — MinerU</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/lark-cli-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">飞书文档读写 — lark-cli</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/obsidian-cli-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Obsidian 文档读写 — Obsidian CLI</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/agent-reach-multi-platform-content-retrieval.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">多平台内容检索 — Agent-Reach</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/brave-search-api.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">网页检索 — Brave Search API</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/deepseek-v4-mimo-v2.5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">国产 AI 模型 — DeepSeek V4 / MiMo V2.5</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
     </ul>
@@ -609,15 +635,15 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(10)</span></div><div class="category" data-category="YWktYWdlbnQ=">ai-agent <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YWktdG9vbA==">ai-tool <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWktdG9vbHM=">ai-tools <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YXBp">api <span class="quarto-category-count">(3)</span></div><div class="category" data-category="YXJ0aWZpY2lhbC1pbnRlbGxpZ2VuY2U=">artificial-intelligence <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YXJ4aXY=">arxiv <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YXV0b21hdGlvbg==">automation <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YnJhdmUtc2VhcmNo">brave-search <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2hpbmE=">china <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2xp">cli <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29tbWFuZC1saW5l">command-line <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29udGVudC1yZXRyaWV2YWw=">content-retrieval <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y3Jvc3NyZWY=">crossref <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGVlcCUyMExlYXJuaW5n">Deep Learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGVlcC1sZWFybmluZw==">deep-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGVlcHNlZWs=">deepseek <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGV2ZWxvcGVyLXRvb2xz">developer-tools <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZG9jdW1lbnQtbWFuYWdlbWVudA==">document-management <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZG9jdW1lbnQtcGFyc2luZw==">document-parsing <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZmVpc2h1">feishu <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW50ZWdyYXRpb24=">integration <span class="quarto-category-count">(1)</span></div><div class="category" data-category="anNvbg==">json <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a25vd2xlZGdlLWJhc2U=">knowledge-base <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a25vd2xlZGdlLW1hbmFnZW1lbnQ=">knowledge-management <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGFyZ2UlMjBMYW5ndWFnZSUyME1vZGVscw==">Large Language Models <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGFyZ2UtbGFuZ3VhZ2UtbW9kZWw=">large-language-model <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGl0ZXJhdHVyZS1zZWFyY2g=">literature-search <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bGxt">llm <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TExNJTIwJUU1JThFJTlGJUU3JTkwJTg2">LLM 原理 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGxtLWNvbnRleHQ=">llm-context <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFjaGluZS1sZWFybmluZw==">machine-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFya2Rvd24=">markdown <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWF0aGVtYXRpY3M=">mathematics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWltbw==">mimo <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bW9l">moe <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bW9udGUtY2FybG8=">monte-carlo <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bXVsdGktcGxhdGZvcm0=">multi-platform <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmxw">nlp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bm90ZS10YWtpbmc=">note-taking <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b2JzaWRpYW4=">obsidian <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b2Ny">ocr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b3Blbi1zb3VyY2U=">open-source <span class="quarto-category-count">(2)</span></div><div class="category" data-category="b3BlbmFsZXg=">openalex <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGRm">pdf <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cG9saWN5LWdyYWRpZW50">policy-gradient <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0b3JjaA==">pytorch <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVpbmZvcmNl">reinforce <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVpbmZvcmNlbWVudC1sZWFybmluZw==">reinforcement-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2VhcmNoLWFwaQ==">search-api <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2ViLXNjcmFwaW5n">web-scraping <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d2ViLXNlYXJjaA==">web-search <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d29ya2Zsb3c=">workflow <span class="quarto-category-count">(1)</span></div><div class="category" data-category="emJtYXRo">zbmath <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(4)</span></div><div class="category" data-category="SElUTA==">HITL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="JUU1JUJEJUEyJUU1JUJDJThGJUU1JThDJTk2">形式化 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="JUU2JTk1JUIwJUU1JUFEJUE2JUU1JTlDJUIwJUU1JTlCJUJF">数学地图 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="JUU2JTk2JTg3JUU2JUExJUEzJUU1JUE0JTg0JUU3JTkwJTg2">文档处理 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="JUU3JUEwJTk0JUU3JUE5JUI2JUU1JTlCJTlFJUU2JUJBJUFG">研究回溯 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="JUU3JUEwJTk0JUU3JUE5JUI2JUU2JTk5JUJBJUU4JTgzJUJEJUU0JUJEJTkz">研究智能体 <span class="quarto-category-count">(2)</span></div><div class="category" data-category="JUU3JUIzJUJCJUU3JUJCJTlGJUU2JTlFJUI2JUU2JTlFJTg0">系统架构 <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/ai.html">🤖 AI</a></li><li class="breadcrumb-item"><a href="../pages/ai.html">Overview</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">AI</h1>
-<p class="subtitle lead">AI 工具、Agent 与数学的交叉探索</p>
+<h1 class="title">AI Projects</h1>
+<p class="subtitle lead">数学研究中的智能体、工作流与系统设计</p>
 </div>
 
 
@@ -640,57 +666,43 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>作为一名数学研究者，我把 AI 当作研究工作流里的”放大器”：用 Agent 和工具把检索、解析、整理这些重复劳动自动化，把时间留给真正的思考；同时也好奇 AI 本身的数学原理，尝试把它和数学连接起来。这里收集的就是这两条线上的笔记与工具手册。</p>
+<p>这里介绍我围绕数学学习与研究设计的 AI 项目。每个项目记录具体问题、架构与工作流，以及人在其中参与、理解和作出判断的方式。</p>
 </div>
 </div>
 </div>
 <hr>
-<section id="关注方向" class="level2">
-<h2 class="anchored" data-anchor-id="关注方向">关注方向</h2>
-<div class="columns" style="text-align: left; max-width: 1100px; margin: 0 auto;">
-<div class="column" style="width:48%;">
-<p><strong>LLM 原理</strong></p>
-<p>好奇深度学习模型背后的数学，也尝试把 AI 用到数学研究里。比如把一个极简纯 Python 的 <a href="../notes/microgpt-math-impl-compare.html">MicroGPT 实现逐行对照其数学原理</a>，从词嵌入、注意力到 Adam 优化，看清每个数学概念如何落到代码；也用 <a href="../notes/reinforce-policy-gradient.html">REINFORCE 策略梯度算法</a>的数学推导与代码对照，理解强化学习里策略梯度定理是如何落地的。</p>
-<p><strong>研究工作流自动化</strong></p>
-<p>用 Agent 和 CLI 工具把研究中的重复劳动流水线化：<a href="../notes/literature-search-tools.html">文献检索</a>、<a href="../notes/mineru-ocr-document-parsing.html">文档 OCR 解析</a>、<a href="../notes/lark-cli-docs.html">飞书</a>/<a href="../notes/obsidian-cli-docs.html">Obsidian</a> 读写、<a href="../notes/agent-reach-multi-platform-content-retrieval.html">多平台内容检索</a>。</p>
-</div><div class="column" style="width:4%;">
-
-</div><div class="column" style="width:48%;">
-<p><strong>Agent 与工具链</strong></p>
-<p>围绕 Claude Code 搭建自己的 subagent 与 skill 体系, <a href="../notes/ai-tools-handbook.html">AI 工具手册</a>汇总了这套工作流里用到的各类工具。</p>
-<p><strong>模型与 API</strong></p>
-<p>关注国产开源模型与可用 API 的进展，作为工作流的底层引擎。详见 <a href="../notes/deepseek-v4-mimo-v2.5.html">DeepSeek V4 / MiMo V2.5</a>、<a href="../notes/brave-search-api.html">Brave Search API</a> 等笔记。</p>
-</div>
-</div>
-<hr>
-</section>
 <section id="主题分类" class="level2">
 <h2 class="anchored" data-anchor-id="主题分类">主题分类</h2>
 <div class="grid">
-<div class="g-col-12 g-col-md-6">
+<div class="g-col-12 g-col-md-4">
 <div class="card h-100">
-<section id="llm-原理" class="level3 card-body">
-<h3 class="anchored" data-anchor-id="llm-原理">LLM 原理</h3>
+<section id="研究智能体" class="level3 card-body">
+<h3 class="anchored" data-anchor-id="研究智能体">研究智能体</h3>
 <ul>
-<li><a href="../notes/microgpt-math-impl-compare.html">MicroGPT 数学原理与实现对照</a></li>
-<li><a href="../notes/reinforce-policy-gradient.html">REINFORCE 策略梯度算法：数学原理与代码对照</a></li>
+<li><a href="../pages/research-agent.html">数学研究智能体</a></li>
+<li><a href="../pages/cmath-harness.html">CMath Harness</a></li>
 </ul>
 </section>
 </div>
 </div>
-<div class="g-col-12 g-col-md-6">
+<div class="g-col-12 g-col-md-4">
 <div class="card h-100">
-<section id="ai-工具" class="level3 card-body">
-<h3 class="anchored" data-anchor-id="ai-工具">AI 工具</h3>
+<section id="数学结构与形式化" class="level3 card-body">
+<h3 class="anchored" data-anchor-id="数学结构与形式化">数学结构与形式化</h3>
 <ul>
-<li><a href="../notes/ai-tools-handbook.html">AI 工具手册 — 汇总</a></li>
-<li><a href="../notes/literature-search-tools.html">文献检索工具手册</a></li>
-<li><a href="../notes/mineru-ocr-document-parsing.html">OCR 文档解析 — MinerU</a></li>
-<li><a href="../notes/lark-cli-docs.html">飞书文档读写 — lark-cli</a></li>
-<li><a href="../notes/obsidian-cli-docs.html">Obsidian 文档读写 — Obsidian CLI</a></li>
-<li><a href="../notes/agent-reach-multi-platform-content-retrieval.html">多平台内容检索 — Agent-Reach</a></li>
-<li><a href="../notes/brave-search-api.html">网页检索 — Brave Search API</a></li>
-<li><a href="../notes/deepseek-v4-mimo-v2.5.html">国产 AI 模型 — DeepSeek V4 / MiMo V2.5</a></li>
+<li><a href="../pages/math-map.html">CMath 数学地图</a></li>
+<li><a href="../pages/formalization.html">数学文章形式化</a></li>
+</ul>
+</section>
+</div>
+</div>
+<div class="g-col-12 g-col-md-4">
+<div class="card h-100">
+<section id="principles" class="level3 card-body">
+<h3 class="anchored" data-anchor-id="principles">学习与记录</h3>
+<ul>
+<li><a href="../pages/learning.html">原理学习</a></li>
+<li><a href="../pages/tools.html">工具备查</a></li>
 </ul>
 </section>
 </div>
@@ -698,8 +710,8 @@ window.Quarto = {
 </div>
 <hr>
 </section>
-<section id="所有笔记" class="level2">
-<h2 class="anchored" data-anchor-id="所有笔记">所有笔记</h2>
+<section id="项目介绍" class="level2">
+<h2 class="anchored" data-anchor-id="项目介绍">项目介绍</h2>
 
 
 
@@ -707,300 +719,82 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="YWktdG9vbHMlMkNsaXRlcmF0dXJlLXNlYXJjaCUyQ2RvY3VtZW50LXBhcnNpbmclMkNrbm93bGVkZ2UtYmFzZSUyQ2NvbnRlbnQtcmV0cmlldmFsJTJDd2ViLXNlYXJjaCUyQ2xsbQ==" data-listing-file-modified-sort="1782361844007" data-listing-reading-time-sort="4" data-listing-word-count-sort="612">
-<a href="../notes/ai-tools-handbook.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="0" data-categories="JUU3JUEwJTk0JUU3JUE5JUI2JUU2JTk5JUJBJUU4JTgzJUJEJUU0JUJEJTkzJTJDJUU3JUIzJUJCJUU3JUJCJTlGJUU2JTlFJUI2JUU2JTlFJTg0" data-listing-file-modified-sort="1789406150221" data-listing-reading-time-sort="1" data-listing-word-count-sort="85">
+<a href="../pages/cmath-harness.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-AI 工具手册 — 汇总
+CMath Harness
 </h5>
 <div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('YWktdG9vbHM='); return false;">ai-tools</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU3JUEwJTk0JUU3JUE5JUI2JUU2JTk5JUJBJUU4JTgzJUJEJUU0JUJEJTkz'); return false;">研究智能体</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('bGl0ZXJhdHVyZS1zZWFyY2g='); return false;">literature-search</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZG9jdW1lbnQtcGFyc2luZw=='); return false;">document-parsing</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('a25vd2xlZGdlLWJhc2U='); return false;">knowledge-base</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29udGVudC1yZXRyaWV2YWw='); return false;">content-retrieval</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('d2ViLXNlYXJjaA=='); return false;">web-search</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU3JUIzJUJCJUU3JUJCJTlGJUU2JTlFJUI2JUU2JTlFJTg0'); return false;">系统架构</div>
 
 </div>
 <div class="card-text listing-description delink">
-<p>汇总7类AI工具，按场景推荐最佳组合方案。</p>
+<p>围绕研究状态、状态转移与治理控制，设计可持续推进数学研究的系统。</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="YXBpJTJDbGl0ZXJhdHVyZS1zZWFyY2glMkNhcnhpdiUyQ2Nyb3NzcmVmJTJDb3BlbmFsZXglMkN6Ym1hdGglMkNtYXRoZW1hdGljcyUyQ3dvcmtmbG93" data-listing-file-modified-sort="1782361654024" data-listing-reading-time-sort="4" data-listing-word-count-sort="748">
-<a href="../notes/literature-search-tools.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="1" data-categories="JUU2JTk1JUIwJUU1JUFEJUE2JUU1JTlDJUIwJUU1JTlCJUJFJTJDJUU2JTk2JTg3JUU2JUExJUEzJUU1JUE0JTg0JUU3JTkwJTg2" data-listing-file-modified-sort="1789407027109" data-listing-reading-time-sort="1" data-listing-word-count-sort="68">
+<a href="../pages/math-map.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-文献检索工具手册
+CMath 数学地图
 </h5>
 <div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('YXBp'); return false;">api</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU2JTk1JUIwJUU1JUFEJUE2JUU1JTlDJUIwJUU1JTlCJUJF'); return false;">数学地图</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('bGl0ZXJhdHVyZS1zZWFyY2g='); return false;">literature-search</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXJ4aXY='); return false;">arxiv</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y3Jvc3NyZWY='); return false;">crossref</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('b3BlbmFsZXg='); return false;">openalex</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('emJtYXRo'); return false;">zbmath</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWF0aGVtYXRpY3M='); return false;">mathematics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('d29ya2Zsb3c='); return false;">workflow</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU2JTk2JTg3JUU2JUExJUEzJUU1JUE0JTg0JUU3JTkwJTg2'); return false;">文档处理</div>
 
 </div>
 <div class="card-text listing-description delink">
-<p>整理数学文献检索的4个API工具使用手册</p>
+<p>从 PDF 生成命题与推理关系图，支持交互阅读和研究进程展示。</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="b3Blbi1zb3VyY2UlMkNkb2N1bWVudC1wYXJzaW5nJTJDb2NyJTJDcGRmJTJDbWFya2Rvd24lMkNqc29uJTJDYWktdG9vbCUyQ25scA==" data-listing-file-modified-sort="1782361461261" data-listing-reading-time-sort="3" data-listing-word-count-sort="534">
-<a href="../notes/mineru-ocr-document-parsing.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="2" data-categories="JUU1JUJEJUEyJUU1JUJDJThGJUU1JThDJTk2JTJDSElUTA==" data-listing-file-modified-sort="1789406150222" data-listing-reading-time-sort="1" data-listing-word-count-sort="37">
+<a href="../pages/formalization.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-OCR 文档解析 — MinerU
+数学文章形式化
 </h5>
 <div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('b3Blbi1zb3VyY2U='); return false;">open-source</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU1JUJEJUEyJUU1JUJDJThGJUU1JThDJTk2'); return false;">形式化</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZG9jdW1lbnQtcGFyc2luZw=='); return false;">document-parsing</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('b2Ny'); return false;">ocr</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cGRm'); return false;">pdf</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWFya2Rvd24='); return false;">markdown</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('anNvbg=='); return false;">json</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YWktdG9vbA=='); return false;">ai-tool</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bmxw'); return false;">nlp</div>
+<div class="listing-category" onclick="window.quartoListingCategory('SElUTA=='); return false;">HITL</div>
 
 </div>
 <div class="card-text listing-description delink">
-<p>MinerU：高精度开源文档解析工具，支持多格式与语言。</p>
+<p>通过 grilling 讨论数学表达，再结对推进 Lean 证明。</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="ZmVpc2h1JTJDY2xpJTJDZG9jdW1lbnQtbWFuYWdlbWVudCUyQ2FpLWFnZW50JTJDYXV0b21hdGlvbiUyQ2FwaQ==" data-listing-file-modified-sort="1782361694554" data-listing-reading-time-sort="4" data-listing-word-count-sort="667">
-<a href="../notes/lark-cli-docs.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="3" data-categories="JUU3JUEwJTk0JUU3JUE5JUI2JUU2JTk5JUJBJUU4JTgzJUJEJUU0JUJEJTkzJTJDJUU3JUEwJTk0JUU3JUE5JUI2JUU1JTlCJTlFJUU2JUJBJUFG" data-listing-file-modified-sort="1789406150221" data-listing-reading-time-sort="1" data-listing-word-count-sort="30">
+<a href="../pages/research-agent.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-飞书文档读写 — lark-cli
+数学研究智能体
 </h5>
 <div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZmVpc2h1'); return false;">feishu</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU3JUEwJTk0JUU3JUE5JUI2JUU2JTk5JUJBJUU4JTgzJUJEJUU0JUJEJTkz'); return false;">研究智能体</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('Y2xp'); return false;">cli</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZG9jdW1lbnQtbWFuYWdlbWVudA=='); return false;">document-management</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YWktYWdlbnQ='); return false;">ai-agent</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXV0b21hdGlvbg=='); return false;">automation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXBp'); return false;">api</div>
+<div class="listing-category" onclick="window.quartoListingCategory('JUU3JUEwJTk0JUU3JUE5JUI2JUU1JTlCJTlFJUU2JUJBJUFG'); return false;">研究回溯</div>
 
 </div>
 <div class="card-text listing-description delink">
-<p>飞书官方命令行工具，支持文档和50+资源的CRUD操作。</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="b2JzaWRpYW4lMkNjbGklMkNjb21tYW5kLWxpbmUlMkNrbm93bGVkZ2UtbWFuYWdlbWVudCUyQ2F1dG9tYXRpb24lMkNkZXZlbG9wZXItdG9vbHMlMkNub3RlLXRha2luZw==" data-listing-file-modified-sort="1782361562826" data-listing-reading-time-sort="4" data-listing-word-count-sort="693">
-<a href="../notes/obsidian-cli-docs.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Obsidian 文档读写 — Obsidian CLI
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('b2JzaWRpYW4='); return false;">obsidian</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y2xp'); return false;">cli</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29tbWFuZC1saW5l'); return false;">command-line</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('a25vd2xlZGdlLW1hbmFnZW1lbnQ='); return false;">knowledge-management</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXV0b21hdGlvbg=='); return false;">automation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGV2ZWxvcGVyLXRvb2xz'); return false;">developer-tools</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bm90ZS10YWtpbmc='); return false;">note-taking</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Obsidian CLI的安装、配置与核心命令教程</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="Y29udGVudC1yZXRyaWV2YWwlMkNtdWx0aS1wbGF0Zm9ybSUyQ29wZW4tc291cmNlJTJDYWktdG9vbHMlMkN3ZWItc2NyYXBpbmclMkNpbnRlZ3JhdGlvbg==" data-listing-file-modified-sort="1782361626947" data-listing-reading-time-sort="9" data-listing-word-count-sort="1691">
-<a href="../notes/agent-reach-multi-platform-content-retrieval.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-多平台内容检索 — Agent-Reach
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29udGVudC1yZXRyaWV2YWw='); return false;">content-retrieval</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bXVsdGktcGxhdGZvcm0='); return false;">multi-platform</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('b3Blbi1zb3VyY2U='); return false;">open-source</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YWktdG9vbHM='); return false;">ai-tools</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('d2ViLXNjcmFwaW5n'); return false;">web-scraping</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aW50ZWdyYXRpb24='); return false;">integration</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>多平台内容读取工具，支持20+平台，零API费用。</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="6" data-categories="c2VhcmNoLWFwaSUyQ2JyYXZlLXNlYXJjaCUyQ2FpLWFnZW50JTJDd2ViLXNjcmFwaW5nJTJDbGxtLWNvbnRleHQ=" data-listing-file-modified-sort="1782361674208" data-listing-reading-time-sort="4" data-listing-word-count-sort="738">
-<a href="../notes/brave-search-api.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-网页检索 — Brave Search API
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('c2VhcmNoLWFwaQ=='); return false;">search-api</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YnJhdmUtc2VhcmNo'); return false;">brave-search</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YWktYWdlbnQ='); return false;">ai-agent</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('d2ViLXNjcmFwaW5n'); return false;">web-scraping</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bGxtLWNvbnRleHQ='); return false;">llm-context</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Brave Search API 独立索引，AI 原生，隐私友好</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="7" data-categories="ZGVlcHNlZWslMkNtaW1vJTJDbGFyZ2UtbGFuZ3VhZ2UtbW9kZWwlMkNhcGklMkNhcnRpZmljaWFsLWludGVsbGlnZW5jZSUyQ2NoaW5hJTJDbW9l" data-listing-file-modified-sort="1782646591830" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
-<a href="../notes/deepseek-v4-mimo-v2.5.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-国产 AI 模型 — DeepSeek V4 / MiMo V2.5
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGVlcHNlZWs='); return false;">deepseek</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWltbw=='); return false;">mimo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bGFyZ2UtbGFuZ3VhZ2UtbW9kZWw='); return false;">large-language-model</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXBp'); return false;">api</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXJ0aWZpY2lhbC1pbnRlbGxpZ2VuY2U='); return false;">artificial-intelligence</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y2hpbmE='); return false;">china</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bW9l'); return false;">moe</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>介绍DeepSeek V4与MiMo V2.5国产大模型</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="8" data-categories="cmVpbmZvcmNlbWVudC1sZWFybmluZyUyQ3BvbGljeS1ncmFkaWVudCUyQ3JlaW5mb3JjZSUyQ21vbnRlLWNhcmxvJTJDcHl0b3JjaCUyQ21hY2hpbmUtbGVhcm5pbmclMkNkZWVwLWxlYXJuaW5n" data-listing-date-sort="1782748800000" data-listing-file-modified-sort="1782794553175" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="950">
-<a href="../notes/reinforce-policy-gradient.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-REINFORCE 策略梯度算法：数学原理与代码对照
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNlbWVudC1sZWFybmluZw=='); return false;">reinforcement-learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cG9saWN5LWdyYWRpZW50'); return false;">policy-gradient</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNl'); return false;">reinforce</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bW9udGUtY2FybG8='); return false;">monte-carlo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0b3JjaA=='); return false;">pytorch</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZS1sZWFybmluZw=='); return false;">machine-learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGVlcC1sZWFybmluZw=='); return false;">deep-learning</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>REINFORCE策略梯度算法的数学原理与PyTorch代码对照</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Jun 30, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="9" data-categories="TGFyZ2UlMjBMYW5ndWFnZSUyME1vZGVscyUyQ0RlZXAlMjBMZWFybmluZyUyQ0xMTSUyMCVFNSU4RSU5RiVFNyU5MCU4Ng==" data-listing-date-sort="1772812800000" data-listing-file-modified-sort="1782795972389" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1150">
-<a href="../notes/microgpt-math-impl-compare.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-MicroGPT 数学原理与实现对照
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TGFyZ2UlMjBMYW5ndWFnZSUyME1vZGVscw=='); return false;">Large Language Models</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGVlcCUyMExlYXJuaW5n'); return false;">Deep Learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TExNJTIwJUU1JThFJTlGJUU3JTkwJTg2'); return false;">LLM 原理</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>极简纯 Python GPT 的数学原理与代码实现逐节对照，涵盖词嵌入、注意力机制、Adam 优化等核心模块。</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Mar 7, 2026
-</div>
+<p>以 article-first 组织研究与事实文章，并通过数学地图和时间线查看、回溯进展。</p>
 </div>
 </div>
 </div></a>
@@ -1425,7 +1219,7 @@ Mar 7, 2026
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Chen · 数学与拓扑</p>
+<p>© 2026 Chen · 数学与 AI</p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

@@ -1,61 +1,23 @@
 ---
-title: "AI"
-subtitle: "AI 工具、Agent 与数学的交叉探索"
+title: "AI Projects"
+subtitle: "数学研究中的智能体、工作流与系统设计"
 listing:
   contents:
-    - ../notes/microgpt-math-impl-compare.qmd
-    - ../notes/reinforce-policy-gradient.qmd
-    - ../notes/ai-tools-handbook.qmd
-    - ../notes/literature-search-tools.qmd
-    - ../notes/mineru-ocr-document-parsing.qmd
-    - ../notes/lark-cli-docs.qmd
-    - ../notes/obsidian-cli-docs.qmd
-    - ../notes/agent-reach-multi-platform-content-retrieval.qmd
-    - ../notes/brave-search-api.qmd
-    - ../notes/deepseek-v4-mimo-v2.5.qmd
+    - research-agent.qmd
+    - cmath-harness.qmd
+    - math-map.qmd
+    - formalization.qmd
   type: grid
-  sort: "date desc"
   categories: true
-  fields: [title, description, categories, date]
+  fields: [title, description, categories]
   grid-columns: 2
   page-size: 10
 toc: false
 ---
 
 ::: {.callout-note appearance="minimal" icon=false}
-作为一名数学研究者，我把 AI 当作研究工作流里的"放大器"：用 Agent 和工具把检索、解析、整理这些重复劳动自动化，把时间留给真正的思考；同时也好奇 AI 本身的数学原理，尝试把它和数学连接起来。这里收集的就是这两条线上的笔记与工具手册。
+这里介绍我围绕数学学习与研究设计的 AI 项目。每个项目记录具体问题、架构与工作流，以及人在其中参与、理解和作出判断的方式。
 :::
-
----
-
-## 关注方向
-
-:::: {.columns style="text-align: left; max-width: 1100px; margin: 0 auto;"}
-
-::: {.column width="48%"}
-**LLM 原理**
-
-好奇深度学习模型背后的数学，也尝试把 AI 用到数学研究里。比如把一个极简纯 Python 的 [MicroGPT 实现逐行对照其数学原理](../notes/microgpt-math-impl-compare.qmd)，从词嵌入、注意力到 Adam 优化，看清每个数学概念如何落到代码；也用 [REINFORCE 策略梯度算法](../notes/reinforce-policy-gradient.qmd)的数学推导与代码对照，理解强化学习里策略梯度定理是如何落地的。
-
-**研究工作流自动化**
-
-用 Agent 和 CLI 工具把研究中的重复劳动流水线化：[文献检索](../notes/literature-search-tools.qmd)、[文档 OCR 解析](../notes/mineru-ocr-document-parsing.qmd)、[飞书](../notes/lark-cli-docs.qmd)/[Obsidian](../notes/obsidian-cli-docs.qmd) 读写、[多平台内容检索](../notes/agent-reach-multi-platform-content-retrieval.qmd)。
-:::
-
-::: {.column width="4%"}
-:::
-
-::: {.column width="48%"}
-**Agent 与工具链**
-
-围绕 Claude Code 搭建自己的 subagent 与 skill 体系, [AI 工具手册](../notes/ai-tools-handbook.qmd)汇总了这套工作流里用到的各类工具。
-
-**模型与 API**
-
-关注国产开源模型与可用 API 的进展，作为工作流的底层引擎。详见 [DeepSeek V4 / MiMo V2.5](../notes/deepseek-v4-mimo-v2.5.qmd)、[Brave Search API](../notes/brave-search-api.qmd) 等笔记。
-:::
-
-::::
 
 ---
 
@@ -63,30 +25,35 @@ toc: false
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-6}
+::: {.g-col-12 .g-col-md-4}
 ::: {.card .h-100}
 ::: {.card-body}
-###  LLM 原理
+### 研究智能体
 
-- [MicroGPT 数学原理与实现对照](../notes/microgpt-math-impl-compare.qmd)
-- [REINFORCE 策略梯度算法：数学原理与代码对照](../notes/reinforce-policy-gradient.qmd)
+- [数学研究智能体](research-agent.qmd)
+- [CMath Harness](cmath-harness.qmd)
 :::
 :::
 :::
 
-::: {.g-col-12 .g-col-md-6}
+::: {.g-col-12 .g-col-md-4}
 ::: {.card .h-100}
 ::: {.card-body}
-###  AI 工具
+### 数学结构与形式化
 
-- [AI 工具手册 — 汇总](../notes/ai-tools-handbook.qmd)
-- [文献检索工具手册](../notes/literature-search-tools.qmd)
-- [OCR 文档解析 — MinerU](../notes/mineru-ocr-document-parsing.qmd)
-- [飞书文档读写 — lark-cli](../notes/lark-cli-docs.qmd)
-- [Obsidian 文档读写 — Obsidian CLI](../notes/obsidian-cli-docs.qmd)
-- [多平台内容检索 — Agent-Reach](../notes/agent-reach-multi-platform-content-retrieval.qmd)
-- [网页检索 — Brave Search API](../notes/brave-search-api.qmd)
-- [国产 AI 模型 — DeepSeek V4 / MiMo V2.5](../notes/deepseek-v4-mimo-v2.5.qmd)
+- [CMath 数学地图](math-map.qmd)
+- [数学文章形式化](formalization.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100}
+::: {.card-body}
+### 学习与记录 {#principles}
+
+- [原理学习](learning.qmd)
+- [工具备查](tools.qmd)
 :::
 :::
 :::
@@ -95,4 +62,4 @@ toc: false
 
 ---
 
-## 所有笔记
+## 项目介绍

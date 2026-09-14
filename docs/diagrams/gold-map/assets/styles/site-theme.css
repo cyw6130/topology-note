@@ -1,0 +1,65 @@
+/* Light canvas tokens from CMath Math Map V5, with CoMath theme integration. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+html:not([data-theme="dark"]) body {
+ --teal:#0E7C66; --paper:#F4F1E8; --paper-raised:#FBFAF4; --paper-sunken:#EDE9DC;
+
+  --board: #F4F1E8;
+  --board-grid: rgba(27, 26, 21, 0.06);
+  --board-node-fill: #FBFAF4;
+  --board-node-line: #C2BBA6;
+  --board-node-ink: #1B1A15;
+  --board-inference-fill: #E7E2F7;
+  --board-inference-ink: #4C3FA8;
+  --board-edge: rgba(27, 26, 21, 0.35);
+  --board-conclusion: var(--teal);
+  --board-chip-bg: rgba(251, 250, 244, 0.92);
+  --board-chip-line: #C2BBA6;
+  --board-chip-ink: #4B483E;
+  --board-entry: #B07C1F;
+  --board-inference: #6D5BD0;
+  --board-open: #C2486B;
+  --board-counter: #B0561F;
+  --bg: var(--paper);
+  --surface: var(--paper-raised);
+  --surface-2: var(--paper-sunken);
+
+  /* Canvas palette tokens */
+  --math-map-entry: #C89B3C;
+  --math-map-entry-stroke: #1B1A15;
+  --math-map-entry-title: #1B1A15;
+  --math-map-fact: #8A8474;
+  --math-map-fact-stroke: #4B483E;
+  --math-map-claim-open: #C2486B;
+  --math-map-claim-open-title: #C2486B;
+  --math-map-claim-established: #0E7C66;
+  --math-map-claim-established-stroke: #F4F1E8;
+  --math-map-claim-established-title: #0A5C4C;
+  --math-map-inference: #6D5BD0;
+  --math-map-inference-stroke: #4C3FA8;
+  --math-map-inference-title: #4C3FA8;
+  --math-map-premise: rgba(27, 26, 21, 0.38);
+  --math-map-conclusion: #0E7C66;
+  --math-map-foundation: #1B1A15;
+  --math-map-focus-halo: rgba(14, 124, 102, 0.35);
+  --math-map-focus-title: #0A5C4C;
+ --reader-text:#1B1A15; --reader-muted:#4B483E;
+ --reader-panel:#FBFAF4; --reader-line:#DDD7C6;
+}
+html[data-theme="dark"] body {
+ --board:#222725; --reader-text:#e8eeeb; --reader-muted:#b0bbb5;
+ --reader-panel:#2c3330; --reader-line:#49554e;
+}
+html { background:transparent; }
+body { color:var(--reader-text); }
+#pure-graph-refresh, #pure-graph-inspector,
+#pure-graph-inspector .close-inspector,
+#pure-graph-empty button, #pure-graph-error button {
+ color:var(--reader-text); background:var(--reader-panel); border:1px solid var(--reader-line);
+}
+#pure-graph-legend, #pure-graph-inspector h3, #pure-graph-inspector .object-type,
+#pure-graph-inspector .source-copy, #pure-graph-empty p, #pure-graph-error p { color:var(--reader-muted); }
+#pure-graph-legend { padding:8px 10px; border-radius:6px; background:var(--reader-panel); }
+#pure-graph-inspector .relation-list button { border-color:var(--reader-line); }
+#pure-graph-inspector .relation-list button:hover { background:var(--board); }
+.legend-foundation { box-shadow:0 0 0 1px var(--reader-muted); }

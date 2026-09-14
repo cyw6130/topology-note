@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Gallery – Chen 的拓扑笔记</title>
+<title>Gallery – CoMath</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -87,6 +87,44 @@ document.addEventListener("DOMContentLoaded", function () {
       img.setAttribute("decoding", "async");
     }
   });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const update = () => {
+    const theme = document.body.classList.contains('quarto-dark') ? 'dark' : 'light';
+    document.querySelectorAll('iframe[data-archify], iframe[data-map-theme]').forEach(frame => {
+      const url = new URL(frame.getAttribute('src'), location.href);
+      if (url.searchParams.get('theme') === theme) return;
+      url.searchParams.set('theme', theme);
+      url.searchParams.set('embed', '1');
+      frame.src = url.href;
+    });
+  };
+  // Fit direct Archify embeds to their content, not a fixed viewport height.
+  document.querySelectorAll('iframe[data-archify]').forEach(frame => {
+    let observer;
+    const attach = () => {
+      if (observer) observer.disconnect();
+      try {
+        const doc = frame.contentDocument;
+        const surface = doc?.querySelector('[data-workflow-viewer], .container > .diagram-container');
+        if (!surface) return;
+        const fit = () => {
+          const bottom = surface.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          if (bottom > 0) frame.style.height = `${Math.ceil(bottom) + 2}px`;
+        };
+        observer = new ResizeObserver(fit);
+        observer.observe(surface);
+        fit();
+        doc.fonts?.ready.then(fit);
+      } catch (_) { /* Keep the fallback height for non-local embeds. */ }
+    };
+    frame.addEventListener('load', attach);
+    attach();
+  });
+  update();
+  new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 });
 </script>
 
@@ -263,7 +301,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Chen 的拓扑笔记</span>
+    <span class="navbar-title">CoMath</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -298,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:2120240050@nankai.edu.cn"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:2120240050@mail.nankai.edu.cn"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -1011,7 +1049,7 @@ Each photograph tells its own quiet story.</p>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Chen · 数学与拓扑</p>
+<p>© 2026 Chen · 数学与 AI</p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

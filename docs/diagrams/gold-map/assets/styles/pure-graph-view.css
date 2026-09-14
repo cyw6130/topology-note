@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --board: #181818;
+}
+
+html,
+body,
+#pure-graph-reader {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--board);
+}
+
+body { color: #e8e8e8; }
+button { color: inherit; font: inherit; }
+
+#pure-graph-reader { position: relative; }
+#pure-graph-canvas { position: absolute; inset: 0; background: var(--board); cursor: grab; }
+#pure-graph-canvas:active { cursor: grabbing; }
+#pure-graph-canvas:focus-visible { outline: 1px solid #666; outline-offset: -2px; }
+
+#pure-graph-refresh {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  color: #d8dee7;
+  background: rgba(18, 18, 18, .82);
+  cursor: pointer;
+}
+#pure-graph-refresh:disabled { opacity: .35; cursor: default; }
+
+#pure-graph-legend {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  max-width: min(420px, calc(100% - 28px));
+  color: #9ca3af;
+  font-size: 11px;
+  pointer-events: none;
+}
+#pure-graph-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+#pure-graph-legend i { display: inline-block; width: 12px; height: 12px; box-sizing: border-box; }
+.legend-fact { border: 1px solid var(--math-map-fact-stroke); border-radius: 50%; background: var(--math-map-fact); }
+.legend-claim-open { border: 2px solid var(--math-map-claim-open); border-radius: 50%; background: var(--board); }
+.legend-claim-established { border: 1px solid var(--math-map-claim-established-stroke); border-radius: 50%; background: var(--math-map-claim-established); }
+.legend-inference { width: 9px !important; height: 9px !important; margin: 0 2px; border: 1px solid var(--math-map-inference-stroke); background: var(--math-map-inference); transform: rotate(45deg); }
+.legend-foundation { border: 3px solid var(--math-map-foundation); border-radius: 50%; background: var(--math-map-claim-established); box-shadow: 0 0 0 1px #d8dee7; }
+
+#pure-graph-empty,
+#pure-graph-error {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#pure-graph-empty p,
+#pure-graph-error p { margin: 0; color: #9ca3af; }
+#pure-graph-empty button,
+#pure-graph-error button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #111;
+  cursor: pointer;
+}
+
+#pure-graph-inspector {
+  position: absolute;
+  z-index: 7;
+  top: 66px;
+  right: 14px;
+  width: min(360px, calc(100% - 28px));
+  max-height: calc(100% - 132px);
+  box-sizing: border-box;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid #2b2b2b;
+  border-radius: 12px;
+  color: #d8dee7;
+  background: rgba(12, 12, 12, .94);
+}
+#pure-graph-inspector header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+#pure-graph-inspector h2 { margin: 4px 0 12px; font-size: 20px; font-weight: 500; line-height: 1.3; }
+#pure-graph-inspector h3 { margin: 16px 0 7px; color: #8c8c8c; font-size: 11px; font-weight: 500; }
+#pure-graph-inspector p { margin: 0 0 12px; line-height: 1.6; }
+#pure-graph-inspector .object-type { color: #aeb9c8; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+#pure-graph-inspector .close-inspector { flex: 0 0 40px; width: 40px; height: 40px; border: 0; border-radius: 8px; background: #181818; cursor: pointer; }
+#pure-graph-inspector .relation-list { display: grid; gap: 6px; }
+#pure-graph-inspector .relation-list button { min-height: 38px; padding: 7px 9px; border: 1px solid #2b2b2b; border-radius: 7px; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+#pure-graph-inspector .source-copy { color: #a3a3a3; overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 520px) {
+  #pure-graph-inspector { top: 60px; bottom: 12px; max-height: none; }
+  #pure-graph-legend { right: 10px; bottom: 10px; }
+}
+
+.admission-draft{color:#efa64b}.admission-accepted{color:#67cdb0}
+
+#pure-graph-drafts{position:absolute;left:16px;top:40px;z-index:5;max-width:min(380px,85vw);max-height:35vh;overflow:auto;background:#151b28dd;padding:10px;border-radius:8px;color:#efa64b}#pure-graph-drafts pre{white-space:pre-wrap;font-size:11px}

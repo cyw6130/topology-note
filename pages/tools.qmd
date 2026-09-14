@@ -1,0 +1,16 @@
+---
+title: "工具备查"
+description: "保留日常使用的工具配置、检索和文档处理记录。"
+toc: true
+---
+
+这些记录便于需要时查找，主线项目与原理笔记见 [AI 页面](ai.qmd)。工具配置会随版本变化，具体操作请结合文章日期和当前环境使用。
+
+- [AI 工具手册](../notes/ai-tools-handbook.qmd)
+- [文献检索工具](../notes/literature-search-tools.qmd)
+- [MinerU：OCR 与文档解析](../notes/mineru-ocr-document-parsing.qmd)
+- [Lark CLI](../notes/lark-cli-docs.qmd)
+- [Obsidian CLI](../notes/obsidian-cli-docs.qmd)
+- [Agent Reach：多平台内容获取](../notes/agent-reach-multi-platform-content-retrieval.qmd)
+- [Brave Search API](../notes/brave-search-api.qmd)
+- [DeepSeek 与 MiMo 使用记录](../notes/deepseek-v4-mimo-v2.5.qmd)

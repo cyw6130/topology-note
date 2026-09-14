@@ -1,6 +1,6 @@
 ---
 title: "Chen"
-subtitle: "数学 · 拓扑 · 量子不变量"
+subtitle: "数学 · AI · 工作流设计"
 about:
   template: jolla
   image: 头像.png
@@ -11,10 +11,7 @@ about:
       href: https://github.com/cyw6130
     - icon: envelope
       text: Email
-      href: mailto:2120240050@nankai.edu.cn
-    - icon: mortarboard
-      text: Google Scholar
-      href: https://scholar.google.com
+      href: mailto:2120240050@mail.nankai.edu.cn
 listing:
   - id: featured-notes
     contents:
@@ -33,18 +30,13 @@ listing:
     fields: [title, description, date, categories]
   - id: featured-ai
     contents:
-      - "notes/reinforce-policy-gradient.qmd"
-      - "notes/microgpt-math-impl-compare.qmd"
-      - "notes/ai-tools-handbook.qmd"
-      - "notes/literature-search-tools.qmd"
-      - "notes/mineru-ocr-document-parsing.qmd"
-      - "notes/agent-reach-multi-platform-content-retrieval.qmd"
-      - "notes/deepseek-v4-mimo-v2.5.qmd"
+      - "pages/research-agent.qmd"
+      - "pages/cmath-harness.qmd"
+      - "pages/math-map.qmd"
+      - "pages/formalization.qmd"
     type: grid
-    max-items: 6
-    sort: "date desc"
     categories: false
-    fields: [title, description, date, categories]
+    fields: [title, description]
 page-layout: full
 toc: false
 sidebar: false
@@ -52,7 +44,11 @@ sidebar: false
 
 ## 关于我
 
-我是**Chen**，我是南开大学基础数学专业硕士研究生。
+我是 **Chen（陈誉文）**，南开大学基础数学专业硕士研究生。
+
+我研究数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 **HITL（Human-in-the-Loop）**：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。
+
+[工作流实践与设计 →](pages/projects.qmd) · [数学笔记 →](pages/notes.qmd) · [AI 原理学习 →](pages/ai.qmd#principles)
 
 本科阶段，我沿着 J.P.&nbsp;May《A Concise Course in Algebraic Topology》完整走了一遍代数拓扑，也由此埋下了后来的研究兴趣。进入研究生阶段后，方向聚焦于**低维拓扑与流形分类**——探索代数结构如何产生纽结与流形的强大不变量，以及这些不变量能否真正区分光滑世界里那些"长得一样却不一样"的对象。
 
@@ -95,7 +91,7 @@ sidebar: false
 
 | Date | Event |
 |:-----|:------|
-| **Jun 2026** | 发布 [Knot, Hopf Algebra and Quantum Invariants](notes/knot-hopf-algebra-and-quantum-invariants.qmd) 论文；整理 [AI 工具手册](notes/ai-tools-handbook.qmd)；整理 [REINFORCE 策略梯度算法](notes/reinforce-policy-gradient.qmd)数学与代码对照笔记 |
+| **Jun 2026** | 整理 [Knot, Hopf Algebra and Quantum Invariants](notes/knot-hopf-algebra-and-quantum-invariants.qmd) 文章；整理 [REINFORCE 策略梯度算法](notes/reinforce-policy-gradient.qmd)数学与代码对照笔记 |
 | **May 2026** | 整理 [Kirby Diagram](notes/kirby-diagram-of-4-manifold.qmd) 与 [Kirby Calculus](notes/cerf-theorem-and-kirby-calculus.qmd) 笔记 |
 | **Apr 2026** | 整理 [四维流形相交型](notes/intersection-form-of-4-manifold.qmd)笔记，从 Freedman 到 Donaldson |
 | **Mar 2026** | 发布 [庞加莱猜想与怪球](notes/poincare-conjecture-and-manifold-topological-classification.qmd)笔记，怪球与 Kervaire-Milnor 正合列 |
@@ -119,11 +115,11 @@ sidebar: false
 
 ---
 
-## AI 探索
+## AI 工作流实践
 
-研究工作流中的 AI 工具、Agent，以及 AI 与数学结合的尝试：
+围绕具体的数学任务，记录我如何组织 AI 的工作，以及人在哪些环节参与。每个项目附流程图和设计说明：
 
 :::{#featured-ai}
 :::
 
-[查看全部 AI 笔记 →](pages/ai.qmd)
+[工作流与原理学习 →](pages/ai.qmd) · [工具备查 →](pages/tools.qmd)

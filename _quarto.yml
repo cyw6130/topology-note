@@ -3,10 +3,11 @@ project:
   output-dir: docs
   resources:
     - tools/skill-manager.html
+    - diagrams/**
 
 website:
-  title: "Chen 的拓扑笔记"
-  description: "用直觉感受数学,用严谨证明想法"
+  title: "CoMath"
+  description: "Chen 的数学笔记与 AI 工作流实践"
   
   # 顶部导航栏
   navbar:
@@ -27,12 +28,12 @@ website:
       - icon: github
         href: https://github.com/cyw6130
       - icon: envelope
-        href: mailto:2120240050@nankai.edu.cn
+        href: mailto:2120240050@mail.nankai.edu.cn
 
   # 页脚
   page-footer:
     background: dark
-    left: "© 2026 Chen · 数学与拓扑"
+    left: "© 2026 Chen · 数学与 AI"
     center:
       - icon: github
         href: https://github.com/cyw6130
@@ -68,20 +69,19 @@ website:
         contents:
           - href: pages/ai.qmd
             text: "Overview"
-          - section: "LLM 原理"
+          - section: "项目介绍"
             contents:
+              - pages/research-agent.qmd
+              - pages/cmath-harness.qmd
+              - pages/math-map.qmd
+              - pages/formalization.qmd
+          - section: "原理学习"
+            contents:
+              - pages/learning.qmd
               - notes/microgpt-math-impl-compare.qmd
               - notes/reinforce-policy-gradient.qmd
-          - section: "AI Tools"
-            contents:
-              - notes/ai-tools-handbook.qmd
-              - notes/literature-search-tools.qmd
-              - notes/mineru-ocr-document-parsing.qmd
-              - notes/lark-cli-docs.qmd
-              - notes/obsidian-cli-docs.qmd
-              - notes/agent-reach-multi-platform-content-retrieval.qmd
-              - notes/brave-search-api.qmd
-              - notes/deepseek-v4-mimo-v2.5.qmd
+          - href: pages/tools.qmd
+            text: "工具备查"
 
 format:
   html:
@@ -98,6 +98,7 @@ format:
     monofont: "JetBrains Mono"
     include-in-header:
       - includes/lazy-image-loading.html
+      - includes/diagram-theme.html
     filters:
       - filters/lazy-images.lua
       - filters/use-webp-html.lua

@@ -1,5 +1,22 @@
 [
   {
+    "listing": "/index.html",
+    "items": [
+      "/notes/knot-hopf-algebra-and-quantum-invariants.html",
+      "/notes/cerf-theorem-and-kirby-calculus.html",
+      "/notes/kirby-diagram-of-4-manifold.html",
+      "/notes/intersection-form-of-4-manifold.html",
+      "/notes/poincare-conjecture-and-manifold-topological-classification.html",
+      "/notes/bernoulli.html",
+      "/notes/h_cobordism_4.html",
+      "/notes/Khovanov_homology.html",
+      "/pages/cmath-harness.html",
+      "/pages/math-map.html",
+      "/pages/formalization.html",
+      "/pages/research-agent.html"
+    ]
+  },
+  {
     "listing": "/pages/notes.html",
     "items": [
       "/notes/knot-hopf-algebra-and-quantum-invariants.html",
@@ -13,38 +30,12 @@
     ]
   },
   {
-    "listing": "/index.html",
-    "items": [
-      "/notes/knot-hopf-algebra-and-quantum-invariants.html",
-      "/notes/cerf-theorem-and-kirby-calculus.html",
-      "/notes/kirby-diagram-of-4-manifold.html",
-      "/notes/intersection-form-of-4-manifold.html",
-      "/notes/poincare-conjecture-and-manifold-topological-classification.html",
-      "/notes/bernoulli.html",
-      "/notes/h_cobordism_4.html",
-      "/notes/Khovanov_homology.html",
-      "/notes/ai-tools-handbook.html",
-      "/notes/literature-search-tools.html",
-      "/notes/mineru-ocr-document-parsing.html",
-      "/notes/agent-reach-multi-platform-content-retrieval.html",
-      "/notes/deepseek-v4-mimo-v2.5.html",
-      "/notes/reinforce-policy-gradient.html",
-      "/notes/microgpt-math-impl-compare.html"
-    ]
-  },
-  {
     "listing": "/pages/ai.html",
     "items": [
-      "/notes/ai-tools-handbook.html",
-      "/notes/literature-search-tools.html",
-      "/notes/mineru-ocr-document-parsing.html",
-      "/notes/lark-cli-docs.html",
-      "/notes/obsidian-cli-docs.html",
-      "/notes/agent-reach-multi-platform-content-retrieval.html",
-      "/notes/brave-search-api.html",
-      "/notes/deepseek-v4-mimo-v2.5.html",
-      "/notes/reinforce-policy-gradient.html",
-      "/notes/microgpt-math-impl-compare.html"
+      "/pages/cmath-harness.html",
+      "/pages/math-map.html",
+      "/pages/formalization.html",
+      "/pages/research-agent.html"
     ]
   }
 ]

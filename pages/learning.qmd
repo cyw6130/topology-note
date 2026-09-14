@@ -1,0 +1,15 @@
+---
+title: "AI 原理学习"
+subtitle: "数学与代码之间的对照"
+toc: false
+---
+
+## [MicroGPT：数学与实现对照](../notes/microgpt-math-impl-compare.qmd)
+
+沿着一个小型 GPT 的实现，梳理自动微分、注意力、训练与生成，把公式和代码对应起来。
+
+## [REINFORCE：从策略梯度到代码](../notes/reinforce-policy-gradient.qmd)
+
+从策略梯度的推导走到 LineWorld 示例，理解采样、回报与参数更新之间的关系。
+
+[返回 AI 项目](ai.qmd)

@@ -1,0 +1,38 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const update = () => {
+    const theme = document.body.classList.contains('quarto-dark') ? 'dark' : 'light';
+    document.querySelectorAll('iframe[data-archify], iframe[data-map-theme]').forEach(frame => {
+      const url = new URL(frame.getAttribute('src'), location.href);
+      if (url.searchParams.get('theme') === theme) return;
+      url.searchParams.set('theme', theme);
+      url.searchParams.set('embed', '1');
+      frame.src = url.href;
+    });
+  };
+  // Fit direct Archify embeds to their content, not a fixed viewport height.
+  document.querySelectorAll('iframe[data-archify]').forEach(frame => {
+    let observer;
+    const attach = () => {
+      if (observer) observer.disconnect();
+      try {
+        const doc = frame.contentDocument;
+        const surface = doc?.querySelector('[data-workflow-viewer], .container > .diagram-container');
+        if (!surface) return;
+        const fit = () => {
+          const bottom = surface.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          if (bottom > 0) frame.style.height = `${Math.ceil(bottom) + 2}px`;
+        };
+        observer = new ResizeObserver(fit);
+        observer.observe(surface);
+        fit();
+        doc.fonts?.ready.then(fit);
+      } catch (_) { /* Keep the fallback height for non-local embeds. */ }
+    };
+    frame.addEventListener('load', attach);
+    attach();
+  });
+  update();
+  new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
+});
+</script>

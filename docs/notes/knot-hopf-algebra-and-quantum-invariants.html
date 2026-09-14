@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-06-22">
 <meta name="description" content="从 framed link 的几何、Hopf 代数的图示演算到 modular category，串起 Reshetikhin–Turaev 三维流形量子不变量。">
 
-<title>Knot, Hopf Algebra and Quantum Invariants – Chen 的拓扑笔记</title>
+<title>Knot, Hopf Algebra and Quantum Invariants – CoMath</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -86,6 +86,44 @@ document.addEventListener("DOMContentLoaded", function () {
       img.setAttribute("decoding", "async");
     }
   });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const update = () => {
+    const theme = document.body.classList.contains('quarto-dark') ? 'dark' : 'light';
+    document.querySelectorAll('iframe[data-archify], iframe[data-map-theme]').forEach(frame => {
+      const url = new URL(frame.getAttribute('src'), location.href);
+      if (url.searchParams.get('theme') === theme) return;
+      url.searchParams.set('theme', theme);
+      url.searchParams.set('embed', '1');
+      frame.src = url.href;
+    });
+  };
+  // Fit direct Archify embeds to their content, not a fixed viewport height.
+  document.querySelectorAll('iframe[data-archify]').forEach(frame => {
+    let observer;
+    const attach = () => {
+      if (observer) observer.disconnect();
+      try {
+        const doc = frame.contentDocument;
+        const surface = doc?.querySelector('[data-workflow-viewer], .container > .diagram-container');
+        if (!surface) return;
+        const fit = () => {
+          const bottom = surface.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          if (bottom > 0) frame.style.height = `${Math.ceil(bottom) + 2}px`;
+        };
+        observer = new ResizeObserver(fit);
+        observer.observe(surface);
+        fit();
+        doc.fonts?.ready.then(fit);
+      } catch (_) { /* Keep the fallback height for non-local embeds. */ }
+    };
+    frame.addEventListener('load', attach);
+    attach();
+  });
+  update();
+  new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 });
 </script>
 
@@ -305,7 +343,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Chen 的拓扑笔记</span>
+    <span class="navbar-title">CoMath</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -340,7 +378,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:2120240050@nankai.edu.cn"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:2120240050@mail.nankai.edu.cn"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -492,12 +530,53 @@ window.Quarto = {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">LLM 原理</span></a>
+ <span class="menu-text">项目介绍</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/research-agent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学研究智能体</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/cmath-harness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CMath Harness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/math-map.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CMath 数学地图</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/formalization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">数学文章形式化</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">原理学习</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI 原理学习</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../notes/microgpt-math-impl-compare.html" class="sidebar-item-text sidebar-link">
@@ -512,65 +591,12 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">AI Tools</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/ai-tools-handbook.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">AI 工具手册 — 汇总</span></a>
+  <a href="../pages/tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">工具备查</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/literature-search-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">文献检索工具手册</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/mineru-ocr-document-parsing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OCR 文档解析 — MinerU</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/lark-cli-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">飞书文档读写 — lark-cli</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/obsidian-cli-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Obsidian 文档读写 — Obsidian CLI</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/agent-reach-multi-platform-content-retrieval.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">多平台内容检索 — Agent-Reach</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/brave-search-api.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">网页检索 — Brave Search API</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/deepseek-v4-mimo-v2.5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">国产 AI 模型 — DeepSeek V4 / MiMo V2.5</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
     </ul>
@@ -1475,7 +1501,7 @@ Naturality 允许 coupon 穿过 crossing；cup/cap 由 coevaluation/evaluation �
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Chen · 数学与拓扑</p>
+<p>© 2026 Chen · 数学与 AI</p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
