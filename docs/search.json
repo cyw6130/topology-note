@@ -1165,14 +1165,14 @@
     "href": "index.html",
     "title": "Chen",
     "section": "",
-    "text": "我是 Chen（陈誉文），南开大学基础数学专业硕士研究生。\n我研究数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 HITL（Human-in-the-Loop）：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。\n工作流实践与设计 → · 数学笔记 → · AI 原理学习 →\n本科阶段，我沿着 J.P. May《A Concise Course in Algebraic Topology》完整走了一遍代数拓扑，也由此埋下了后来的研究兴趣。进入研究生阶段后，方向聚焦于低维拓扑与流形分类——探索代数结构如何产生纽结与流形的强大不变量，以及这些不变量能否真正区分光滑世界里那些”长得一样却不一样”的对象。"
+    "text": "我是 Chen，南开大学基础数学专业硕士研究生。\n我喜欢数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 HITL（Human-in-the-Loop）：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。\n工作流实践与设计 → · 数学笔记 → · AI 原理学习 →\n本科阶段，我沿着 J.P. May《A Concise Course in Algebraic Topology》完整走了一遍代数拓扑，也由此埋下了后来的研究兴趣。进入研究生阶段后，方向聚焦于低维拓扑与流形分类——探索代数结构如何产生纽结与流形的强大不变量，以及这些不变量能否真正区分光滑世界里那些”长得一样却不一样”的对象。"
   },
   {
     "objectID": "index.html#关于我",
     "href": "index.html#关于我",
     "title": "Chen",
     "section": "",
-    "text": "我是 Chen（陈誉文），南开大学基础数学专业硕士研究生。\n我研究数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 HITL（Human-in-the-Loop）：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。\n工作流实践与设计 → · 数学笔记 → · AI 原理学习 →\n本科阶段，我沿着 J.P. May《A Concise Course in Algebraic Topology》完整走了一遍代数拓扑，也由此埋下了后来的研究兴趣。进入研究生阶段后，方向聚焦于低维拓扑与流形分类——探索代数结构如何产生纽结与流形的强大不变量，以及这些不变量能否真正区分光滑世界里那些”长得一样却不一样”的对象。"
+    "text": "我是 Chen，南开大学基础数学专业硕士研究生。\n我喜欢数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 HITL（Human-in-the-Loop）：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。\n工作流实践与设计 → · 数学笔记 → · AI 原理学习 →\n本科阶段，我沿着 J.P. May《A Concise Course in Algebraic Topology》完整走了一遍代数拓扑，也由此埋下了后来的研究兴趣。进入研究生阶段后，方向聚焦于低维拓扑与流形分类——探索代数结构如何产生纽结与流形的强大不变量，以及这些不变量能否真正区分光滑世界里那些”长得一样却不一样”的对象。"
   },
   {
     "objectID": "index.html#研究兴趣",
@@ -1186,7 +1186,7 @@
     "href": "index.html#最近动态",
     "title": "Chen",
     "section": "最近动态",
-    "text": "最近动态\n\n\n\n\nDate\nEvent\n\n\n\n\nJun 2026\n整理 Knot, Hopf Algebra and Quantum Invariants 文章；整理 REINFORCE 策略梯度算法数学与代码对照笔记\n\n\nMay 2026\n整理 Kirby Diagram 与 Kirby Calculus 笔记\n\n\nApr 2026\n整理 四维流形相交型笔记，从 Freedman 到 Donaldson\n\n\nMar 2026\n发布 庞加莱猜想与怪球笔记，怪球与 Kervaire-Milnor 正合列\n\n\nJan 2026\n准备解析数论考试，完成伯努利数 Presentation\n\n\nDec 2025\n学习 h-cobordism, surgery theory\n\n\nNov 2025\n学习 khovanov homology 及相关 topics\n\n\nOct 2025\n计算 torus bundle 的非半单 RT 不变量"
+    "text": "最近动态\n\n\n\n\nDate\nEvent\n\n\n\n\nSep 2026\n更新 CMath 数学地图：整理基于标准答案的工作流优化实践，并在介绍页加入可交互的 RT 不变量 Gold 地图\n\n\nSep 2026\n整理 数学研究智能体的工作流、可视化与研究进程回溯，以及 CMath Harness 的三模块架构和研究动作原子设计\n\n\nJun 2026\n整理 Knot, Hopf Algebra and Quantum Invariants 文章；整理 REINFORCE 策略梯度算法数学与代码对照笔记\n\n\nMay 2026\n整理 Kirby Diagram 与 Kirby Calculus 笔记\n\n\nApr 2026\n整理 四维流形相交型笔记，从 Freedman 到 Donaldson\n\n\nMar 2026\n发布 庞加莱猜想与怪球笔记，怪球与 Kervaire-Milnor 正合列\n\n\nJan 2026\n准备解析数论考试，完成伯努利数 Presentation\n\n\nDec 2025\n学习 h-cobordism, surgery theory\n\n\nNov 2025\n学习 khovanov homology 及相关 topics\n\n\nOct 2025\n计算 torus bundle 的非半单 RT 不变量"
   },
   {
     "objectID": "index.html#数学精选",

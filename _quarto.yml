@@ -6,7 +6,7 @@ project:
     - diagrams/**
 
 website:
-  title: "CoMath"
+  title: "Chen 的笔记"
   description: "Chen 的数学笔记与 AI 工作流实践"
   
   # 顶部导航栏

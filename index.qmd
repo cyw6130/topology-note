@@ -44,9 +44,9 @@ sidebar: false
 
 ## 关于我
 
-我是 **Chen（陈誉文）**，南开大学基础数学专业硕士研究生。
+我是 **Chen**，南开大学基础数学专业硕士研究生。
 
-我研究数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 **HITL（Human-in-the-Loop）**：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。
+我喜欢数学，也尝试把学习和研究中的实际需求转化为 AI 工作流：从计算中寻找结构，用智能体辅助证明，把文章整理成数学地图，再逐步开展形式化。设计时，我尤其关注 **HITL（Human-in-the-Loop）**：人怎样参与、怎样理解结果，以及怎样在推进项目的同时有所成长。
 
 [工作流实践与设计 →](pages/projects.qmd) · [数学笔记 →](pages/notes.qmd) · [AI 原理学习 →](pages/ai.qmd#principles)
 
@@ -91,6 +91,8 @@ sidebar: false
 
 | Date | Event |
 |:-----|:------|
+| **Sep 2026** | 更新 [CMath 数学地图](pages/math-map.qmd)：整理基于标准答案的工作流优化实践，并在介绍页加入可交互的 RT 不变量 Gold 地图 |
+| **Sep 2026** | 整理 [数学研究智能体](pages/research-agent.qmd)的工作流、可视化与研究进程回溯，以及 [CMath Harness](pages/cmath-harness.qmd) 的三模块架构和研究动作原子设计 |
 | **Jun 2026** | 整理 [Knot, Hopf Algebra and Quantum Invariants](notes/knot-hopf-algebra-and-quantum-invariants.qmd) 文章；整理 [REINFORCE 策略梯度算法](notes/reinforce-policy-gradient.qmd)数学与代码对照笔记 |
 | **May 2026** | 整理 [Kirby Diagram](notes/kirby-diagram-of-4-manifold.qmd) 与 [Kirby Calculus](notes/cerf-theorem-and-kirby-calculus.qmd) 笔记 |
 | **Apr 2026** | 整理 [四维流形相交型](notes/intersection-form-of-4-manifold.qmd)笔记，从 Freedman 到 Donaldson |
